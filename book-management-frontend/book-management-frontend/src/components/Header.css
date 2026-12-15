@@ -1,0 +1,111 @@
+
+/* ===== BOOKSPACE 공통 헤더 ===== */
+
+.header {
+  width: 100%;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* 헤더 전체 너비와 정렬 */
+.header__inner {
+  max-width: 1440px;
+  min-height: 72px;
+  margin: 0 auto;
+  padding: 0 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+/* BOOKSPACE 로고 */
+.header__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+/* 로고 아이콘 */
+.header__logo-icon {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--color-primary);
+  color: white;
+  border-radius: 8px;
+}
+
+/* 오른쪽 메뉴 */
+.header__nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+/* 내 서재 */
+.header__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-sub);
+  text-decoration: none;
+}
+
+/* 마우스를 올리거나 현재 페이지일 때 */
+.header__link:hover,
+.header__link--active {
+  color: var(--color-primary);
+}
+
+/* 새 도서 등록 버튼 */
+.header__register {
+  min-height: 40px;
+  padding: 0 18px;
+  font-size: 14px;
+}
+
+/* 모바일 화면 */
+@media (max-width: 600px) {
+  .header__inner {
+    min-height: 64px;
+    padding: 0 16px;
+    gap: 12px;
+  }
+
+  .header__logo {
+    font-size: 16px;
+  }
+
+  .header__logo-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .header__nav {
+    gap: 12px;
+  }
+
+  .header__link {
+    font-size: 13px;
+  }
+
+  .header__register {
+    padding: 0 10px;
+    font-size: 12px;
+  }
+}
+

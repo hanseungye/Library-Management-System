@@ -1,0 +1,42 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 64 64">
+
+  <!-- 초록색 배경 -->
+  <rect
+    width="64"
+    height="64"
+    rx="14"
+    fill="#25634E"
+  />
+
+  <!-- 책 외곽선 -->
+  <rect
+    x="18"
+    y="12"
+    width="28"
+    height="40"
+    rx="4"
+    fill="none"
+    stroke="white"
+    stroke-width="3"
+  />
+
+  <!-- 책 속 페이지 -->
+  <path
+    d="M25 22 H39
+       M25 30 H39
+       M25 38 H35"
+    stroke="white"
+    stroke-width="3"
+    stroke-linecap="round"
+  />
+
+  <!-- 책 아래쪽 선 -->
+  <path
+    d="M18 45 H46"
+    stroke="white"
+    stroke-width="3"
+  />
+
+</svg>

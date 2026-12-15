@@ -1,0 +1,43 @@
+{
+  "books": [
+    {
+      "id": 1,
+      "title": "별빛 아래의 서점",
+      "author": "홍길동",
+      "content": "작은 바닷가 마을에서 밤에만 문을 여는 서점이 있다. 주인은 손님이 가장 그리워하는 사람의 이야기가 담긴 책을 한 권씩 건넨다. 서점에서 보낸 1년의 기록을 담은 에세이.",
+      "coverImageUrl": "",
+      "coverSource": "none",
+      "contentSource": "user",
+      "isbn": "",
+      "sourceUrl": "",
+      "createdAt": "2026-11-20T09:00:00.000Z",
+      "updatedAt": "2026-11-20T09:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "title": "상록수",
+      "author": "이몽룡",
+      "content": "에이블스쿨 수강생이 이전의 과정에서 실습자료로 활용한 '상록수'의 내용을 표지에 담고 싶었다. 계절이 바뀌어도 푸른 나무처럼, 매일 조금씩 자라는 사람들의 이야기.",
+      "coverImageUrl": "",
+      "coverSource": "none",
+      "contentSource": "user",
+      "isbn": "",
+      "sourceUrl": "",
+      "createdAt": "2026-11-20T09:10:00.000Z",
+      "updatedAt": "2026-11-20T09:30:00.000Z"
+    },
+    {
+      "id": 3,
+      "title": "비 오는 날의 일기",
+      "author": "성춘향",
+      "content": "창밖에 비가 내린다. 오늘은 아무 일도 하지 않기로 했다.",
+      "coverImageUrl": "",
+      "coverSource": "none",
+      "contentSource": "user",
+      "isbn": "",
+      "sourceUrl": "",
+      "createdAt": "2026-11-20T09:20:00.000Z",
+      "updatedAt": "2026-11-20T09:20:00.000Z"
+    }
+  ]
+}

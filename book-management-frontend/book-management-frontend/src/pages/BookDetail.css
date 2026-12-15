@@ -1,0 +1,371 @@
+
+/* ========================================
+   BookDetail - 도서 상세 페이지
+======================================== */
+
+.book-detail {
+  max-width: var(--content-width, 1120px);
+  margin: 0 auto;
+  padding: 32px 24px 60px;
+}
+
+/* 페이지 제목 */
+.book-detail > h1 {
+  margin: 32px 0 12px;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--color-text, #262626);
+}
+
+.book-detail > p {
+  margin: 0 0 36px;
+  font-size: 14px;
+  color: var(--color-text-sub, #57534e);
+}
+
+/* ========================================
+   기본 도서 정보 카드
+======================================== */
+
+.book-detail-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 48px;
+  padding: 40px;
+  background: var(--color-surface, #fff);
+  border: 1px solid var(--color-border, #d6d3d1);
+  border-radius: var(--radius, 8px);
+}
+
+.book-detail-cover {
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* 다운로드 버튼 */
+.cover-download {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  background: #fff;
+  border: 1px solid #d6d3d1;
+  border-radius: 8px;
+  color: #25634e;
+  text-decoration: none;
+}
+
+.cover-download:hover {
+  background: #e7f1ea;
+}
+
+/* 도서 정보 */
+.book-detail-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.book-detail-info h2 {
+  margin: 24px 0 18px;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--color-text, #262626);
+}
+
+.book-detail-info h3 {
+  margin: 36px 0 14px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-text, #262626);
+}
+
+.book-detail-info p {
+  margin: 0 0 18px;
+  line-height: 1.8;
+  color: var(--color-text, #262626);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* ========================================
+   나의 독서 기록 카드
+======================================== */
+
+.book-detail-reading {
+  margin-top: 28px;
+  padding: 28px 32px;
+  background: #f4f7f2;
+  border: 1px solid #dce7dc;
+  border-radius: 12px;
+}
+
+/* 독서 기록 제목 */
+.book-detail-reading__header {
+  margin-bottom: 28px;
+}
+
+.book-detail-reading__header h2 {
+  margin: 0 0 8px;
+  color: #284d39;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.book-detail-reading__header p {
+  margin: 0;
+  color: #6b766e;
+  font-size: 14px;
+}
+
+/* 독서 정보 영역 */
+.book-detail-reading__field {
+  margin-bottom: 26px;
+}
+
+.book-detail-reading__field h3 {
+  margin: 0 0 12px;
+  color: #303a32;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* ========================================
+   독서 상태 배지 - 조회 전용
+======================================== */
+
+.book-detail-reading__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* 읽기 전 */
+.book-detail-reading__badge--unread {
+  background: #eeeeee;
+  color: #666666;
+}
+
+/* 읽는 중 */
+.book-detail-reading__badge--reading {
+  background: #e8f1fb;
+  color: #356b9a;
+}
+
+/* 완독 */
+.book-detail-reading__badge--completed {
+  background: #d9eadc;
+  color: #25634e;
+}
+
+/* ========================================
+   별점
+======================================== */
+
+.book-detail-reading__label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.book-detail-reading__score {
+  color: #466f54;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ========================================
+   한 줄 평
+======================================== */
+
+.book-detail-reading__review {
+  margin: 0;
+  padding: 16px;
+  background: #ffffff;
+  border: 1px solid #e1e7e0;
+  border-radius: 8px;
+  color: #455148;
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* ========================================
+   독서 시작일 / 완독일
+======================================== */
+
+.book-detail-reading__dates {
+  padding-top: 16px;
+  border-top: 1px solid #dce5dc;
+}
+
+.book-detail-reading__dates p {
+  margin: 6px 0;
+  color: #69796e;
+  font-size: 13px;
+}
+
+/* ========================================
+   하단 버튼
+======================================== */
+
+.book-detail-buttons {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+/* ========================================
+   삭제 확인 모달
+======================================== */
+
+.book-detail-delete-modal p {
+  margin: 0 0 14px;
+  line-height: 1.6;
+}
+
+.book-detail-delete-warning {
+  color: var(--color-danger, #c62828);
+  font-size: 14px;
+}
+
+.book-detail-delete-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+/* 오류 메시지 */
+.book-detail__error {
+  margin-top: 16px;
+  color: var(--color-danger, #c62828);
+  font-size: 14px;
+}
+
+/* ========================================
+   반응형
+======================================== */
+
+@media (max-width: 768px) {
+  .book-detail-card {
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 24px;
+  }
+
+  .book-detail-info {
+    width: 100%;
+  }
+
+  .book-detail-info h2 {
+    margin-top: 0;
+  }
+
+  .book-detail-reading {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .book-detail {
+    padding: 24px 16px 40px;
+  }
+
+  .book-detail > h1 {
+    font-size: 24px;
+  }
+
+  .book-detail-card {
+    padding: 20px;
+  }
+
+  .book-detail-reading {
+    padding: 20px 16px;
+  }
+
+  .book-detail-reading__header h2 {
+    font-size: 19px;
+  }
+
+  .book-detail-buttons {
+    gap: 8px;
+  }
+
+  .book-detail-buttons .btn {
+    flex: 1;
+    min-width: 110px;
+  }
+}
+
+/* 상세 페이지 전체 크기 통일 */
+.book-detail {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--content-width, 1120px);
+  margin: 0 auto;
+  padding: 32px 24px 60px;
+}
+
+/* 목록으로 돌아가기 링크 */
+.book-detail > a[href="/books"] {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-primary, #25634e);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.book-detail > a[href="/books"]:visited {
+  color: var(--color-primary, #25634e);
+}
+
+.book-detail > a[href="/books"]:hover {
+  color: #174c39;
+  text-decoration: underline;
+}
+
+/* 제목 및 설명 간격 */
+.book-detail > h1 {
+  margin-top: 28px;
+  margin-bottom: 10px;
+  font-size: 28px;
+}
+
+.book-detail > h1 + p {
+  margin-bottom: 32px;
+}
+
+/* 기본 정보 카드와 독서 기록 카드 동일 너비 */
+.book-detail-card,
+.book-detail-reading {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* 모바일 */
+@media (max-width: 600px) {
+  .book-detail {
+    padding: 24px 16px 40px;
+  }
+
+  .book-detail > h1 {
+    font-size: 24px;
+  }
+}
+

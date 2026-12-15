@@ -1,0 +1,181 @@
+
+/* ========================================
+   BookForm - 도서 등록·수정 공통 입력폼
+======================================== */
+
+.book-form {
+  width: 100%;
+  min-width: 0;
+}
+
+/* 공통 입력 항목 */
+.book-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+/* 입력 항목 이름 */
+.book-form__field label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* 필수 입력 표시 */
+.book-form__field label span {
+  color: var(--color-danger);
+}
+
+/* 공통 입력창 */
+.book-form__field input,
+.book-form__field textarea,
+.book-form__field select {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius, 8px);
+  background: var(--color-surface, #fff);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* 기본 도서 내용 */
+.book-form__field textarea {
+  resize: vertical;
+  min-height: 150px;
+  line-height: 1.7;
+}
+
+/* 포커스 효과 */
+.book-form__field input:focus,
+.book-form__field textarea:focus,
+.book-form__field select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(71, 116, 92, 0.1);
+}
+
+/* 입력 오류 */
+.book-form__field [aria-invalid="true"] {
+  border-color: var(--color-danger);
+}
+
+/* 오류 문구 및 글자 수 */
+.book-form__info {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--color-text-sub);
+}
+
+.book-form__error,
+.book-form__submit-error {
+  color: var(--color-danger);
+  font-size: 12px;
+}
+
+/* ========================================
+   나의 독서 기록 영역
+======================================== */
+
+.book-form__reading-section {
+  margin-top: 30px;
+  margin-bottom: 28px;
+  padding: 24px;
+  background: #f4f7f2;
+  border: 1px solid #dce7dc;
+  border-radius: 12px;
+}
+
+/* 독서 기록 제목 */
+.book-form__reading-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 22px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #dce7dc;
+  font-size: 18px;
+  font-weight: 700;
+  color: #315b40;
+}
+
+/* 독서 기록 내부 필드 */
+.book-form__reading-section .book-form__field {
+  margin-bottom: 22px;
+}
+
+.book-form__reading-section .book-form__field:last-child {
+  margin-bottom: 0;
+}
+
+/* 독서 상태 선택 */
+.book-form__field select {
+  appearance: auto;
+  min-height: 46px;
+  cursor: pointer;
+}
+
+/* 별점 */
+.book-form__rating-text {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #59725e;
+}
+
+/* 한 줄 평 */
+.book-form__field textarea[name="oneLineReview"] {
+  min-height: 80px;
+  max-height: 160px;
+  background: #fff;
+  line-height: 1.6;
+}
+
+/* ========================================
+   하단 버튼
+======================================== */
+
+.book-form__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-border);
+}
+
+/* ========================================
+   반응형 디자인
+======================================== */
+
+@media (max-width: 600px) {
+  .book-form__reading-section {
+    margin-top: 24px;
+    padding: 18px 16px;
+  }
+
+  .book-form__reading-title {
+    font-size: 16px;
+  }
+
+  .book-form__field {
+    margin-bottom: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .book-form__actions {
+    flex-wrap: wrap;
+  }
+
+  .book-form__actions .btn {
+    flex: 1;
+    min-width: 110px;
+  }
+}

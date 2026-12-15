@@ -1,0 +1,59 @@
+
+.rating-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* 별점 공통 스타일 */
+.rating-stars__star {
+  border: none;
+  background: transparent;
+  color: #d6d3d1;
+  font-size: 30px;
+  line-height: 1;
+  padding: 2px;
+  transition: color 0.2s, transform 0.2s;
+}
+
+/* 선택된 별 */
+.rating-stars__star.active {
+  color: #f5b301;
+}
+
+/* 클릭 가능한 별 */
+button.rating-stars__star {
+  cursor: pointer;
+}
+
+/* Hover 효과 */
+button.rating-stars__star:hover {
+  transform: scale(1.15);
+}
+
+/* 키보드 접근성 */
+button.rating-stars__star:focus-visible {
+  outline: 2px solid #47745c;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* 읽기 전용 별점 */
+.rating-stars--readonly .rating-stars__star {
+  cursor: default;
+}
+
+/* 모바일 대응 */
+@media (max-width: 600px) {
+  .rating-stars__star {
+    font-size: 26px;
+  }
+}
+
+/* 애니메이션 최소화 설정 */
+@media (prefers-reduced-motion: reduce) {
+  .rating-stars__star {
+    transition: none;
+  }
+}
+

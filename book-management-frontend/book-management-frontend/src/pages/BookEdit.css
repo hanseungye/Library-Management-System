@@ -1,0 +1,121 @@
+/* BookEdit 페이지 전용 스타일 — 클래스는 .book-edit 로 시작 */
+/* BookEdit 페이지 전용 — 클래스는 .book-edit 로 시작 */
+
+.book-edit {
+  max-width: var(--form-width);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.book-edit__back {
+  align-self: flex-start;
+  padding: var(--space-3) 0;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+.book-edit__back:hover { text-decoration: underline; }
+
+.book-edit__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.book-edit__title {
+  margin: 0;
+  font-size: 28px;
+}
+
+.book-edit__meta {
+  display: flex;
+  gap: var(--space-6);
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-text-sub);
+}
+.book-edit__meta div { display: flex; gap: var(--space-2); }
+.book-edit__meta dd { margin: 0; }
+
+
+/* 도서 수정 페이지 전체 크기 */
+.book-edit {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--content-width, 1120px);
+  margin: 0 auto;
+  padding: 32px 24px 60px;
+}
+
+/* 상세로 돌아가기 */
+.book-edit__back,
+.book-edit__back:visited {
+  color: var(--color-primary, #25634e);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.book-edit__back:hover {
+  text-decoration: underline;
+}
+
+/* 수정 페이지 제목 영역 */
+.book-edit__header {
+  margin: 28px 0 28px;
+}
+
+.book-edit__title {
+  margin: 0 0 12px;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--color-text, #262626);
+}
+
+/* 작성일 및 수정일 */
+.book-edit__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin: 12px 0 0;
+  color: var(--color-text-sub, #57534e);
+  font-size: 13px;
+}
+
+.book-edit__meta > div {
+  display: flex;
+  gap: 8px;
+}
+
+.book-edit__meta dt,
+.book-edit__meta dd {
+  margin: 0;
+}
+
+/* 수정 폼을 흰색 카드로 감싸기 */
+.book-edit > .book-form {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 32px;
+  background: var(--color-surface, #fff);
+  border: 1px solid var(--color-border, #d6d3d1);
+  border-radius: var(--radius, 8px);
+}
+
+/* 모바일 */
+@media (max-width: 600px) {
+  .book-edit {
+    padding: 24px 16px 40px;
+  }
+
+  .book-edit__title {
+    font-size: 24px;
+  }
+
+  .book-edit > .book-form {
+    padding: 20px 16px;
+  }
+}

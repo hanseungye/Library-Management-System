@@ -1,0 +1,485 @@
+
+/* ========================================
+   1. 도서 목록 메인페이지
+======================================== */
+
+.book-list {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px 0 60px;
+}
+
+/* 페이지 제목 및 도구 영역 */
+.book-list__heading,
+.book-list__toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.book-list__heading {
+  margin-bottom: 32px;
+}
+
+.book-list__heading h1 {
+  margin: 0 0 8px;
+  font-size: 26px;
+}
+
+.book-list__toolbar {
+  margin-bottom: 24px;
+}
+
+.book-list__toolbar h2 {
+  margin: 0;
+  font-size: 17px;
+}
+
+/* ========================================
+   2. 검색창 및 검색 버튼
+======================================== */
+
+/* 검색창 + 버튼 가로 정렬 */
+.book-list__search-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  width: 410px;
+  max-width: 100%;
+  margin-left: auto;
+}
+
+/* 검색창 컨테이너 */
+.book-list__search-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+/* 검색창 입력 필드 */
+.book-list__search-wrap .book-list__search {
+  display: block;
+  width: 100%;
+  height: 42px;
+
+  box-sizing: border-box;
+  padding-left: 42px;
+}
+
+/* 돋보기 아이콘 */
+.book-list__search-icon {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  transform: translateY(-50%);
+
+  font-size: 16px;
+  color: #6b7280;
+
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+/* 검색창 포커스 시 돋보기 숨기기 */
+.book-list__search-wrap:focus-within
+.book-list__search-icon {
+  opacity: 0;
+}
+
+/* 검색어가 있을 때 돋보기 숨기기 */
+.book-list__search:not(:placeholder-shown)
++ .book-list__search-icon {
+  opacity: 0;
+}
+
+/* 검색 버튼 */
+.book-list__search-button {
+  flex-shrink: 0;
+
+  height: 42px;
+  padding: 0 18px;
+
+  border: none;
+  border-radius: 6px;
+
+  background-color: #245b4a;
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+/* 검색 버튼 호버 */
+.book-list__search-button:hover {
+  background-color: #1b483a;
+}
+
+/* 검색 버튼 포커스 */
+.book-list__search-button:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* ========================================
+   3. 도서 목록 카드
+======================================== */
+
+.book-list__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  align-items: stretch;
+}
+
+.book-list__item {
+  min-width: 0;
+  padding: 12px;
+
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-surface);
+
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* 카드 호버 효과 */
+.book-list__item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* 도서 표지 */
+.book-list .book-cover--sm {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+/* 도서 제목 */
+.book-list .book-card__title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* 도서 메타데이터 */
+.book-list .book-card__meta {
+  margin-top: auto;
+}
+
+/* ========================================
+   4. 도서 삭제 모달
+======================================== */
+
+/* 모달 콘텐츠 */
+.book-list__delete-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* 삭제 확인 메시지 */
+.book-list__delete-message {
+  margin: 0;
+
+  font-size: 16px;
+  line-height: 1.6;
+  color: #1f2937;
+}
+
+/* 삭제할 도서 제목 */
+.book-list__delete-message strong {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* 삭제 안내 메시지 */
+.book-list__delete-description {
+  margin: 0;
+
+  font-size: 14px;
+  line-height: 1.5;
+  color: #6b7280;
+}
+
+/* 모달 하단 버튼 */
+.book-list__delete-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+
+  margin-top: 24px;
+}
+
+/* 모달 버튼 공통 */
+.book-list__delete-actions button {
+  min-height: 40px;
+  padding: 10px 20px;
+
+  border-radius: 8px;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+/* 취소 버튼 */
+.book-list__cancel-btn {
+  border: 1px solid #d1d5db;
+  background-color: #ffffff;
+  color: #374151;
+}
+
+.book-list__cancel-btn:hover:not(:disabled) {
+  background-color: #f3f4f6;
+}
+
+/* 삭제 버튼 */
+.book-list__confirm-btn {
+  border: 1px solid #dc2626;
+  background-color: #dc2626;
+  color: #ffffff;
+}
+
+.book-list__confirm-btn:hover:not(:disabled) {
+  background-color: #b91c1c;
+}
+
+/* 키보드 포커스 */
+.book-list__delete-actions button:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* 삭제 중 버튼 비활성화 */
+.book-list__delete-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ========================================
+   5. 반응형 디자인
+======================================== */
+
+/* 태블릿 */
+@media (max-width: 768px) {
+  .book-list {
+    padding: 16px 0 40px;
+  }
+
+  .book-list__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* 모바일 */
+@media (max-width: 480px) {
+  .book-list__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* 검색 영역 전체 너비 */
+  .book-list__search-form {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .book-list__search-wrap {
+    min-width: 0;
+  }
+
+  /* 검색 버튼 */
+  .book-list__search-button {
+    padding: 0 12px;
+  }
+
+  /* 삭제 모달 버튼 */
+  .book-list__delete-actions {
+    gap: 8px;
+  }
+
+  .book-list__delete-actions button {
+    flex: 1;
+    padding: 10px 12px;
+  }
+}
+
+/* ========================================
+   페이지네이션
+======================================== */
+
+/* 페이지네이션 전체 영역 */
+.book-list__pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 페이지 번호 및 이전/다음 버튼 */
+.book-list__pagination li a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 38px;
+  height: 38px;
+  padding: 0 10px;
+  box-sizing: border-box;
+
+  border: 1px solid var(--color-border, #d1d5db);
+  border-radius: 8px;
+
+  background-color: #ffffff;
+  color: #374151;
+
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+/* 마우스 호버 */
+.book-list__pagination li:not(.book-list__pagination-disabled)
+a:hover {
+  background-color: #f3f4f6;
+}
+
+/* 현재 선택된 페이지 */
+.book-list__pagination
+.book-list__pagination-active a {
+  background-color: #245b4a;
+  border-color: #245b4a;
+  color: #ffffff;
+}
+
+/* 현재 페이지 호버 */
+.book-list__pagination
+.book-list__pagination-active a:hover {
+  background-color: #1b483a;
+}
+
+/* 비활성화된 이전/다음 버튼 */
+.book-list__pagination
+.book-list__pagination-disabled a {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* 키보드 포커스 */
+.book-list__pagination li a:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* 모바일 */
+@media (max-width: 480px) {
+  .book-list__pagination {
+    gap: 4px;
+    margin-top: 24px;
+  }
+
+  .book-list__pagination li a {
+    min-width: 32px;
+    height: 34px;
+    padding: 0 7px;
+    font-size: 12px;
+  }
+}
+
+/* 애니메이션 최소화 설정 */
+@media (prefers-reduced-motion: reduce) {
+  .book-list__pagination li a {
+    transition: none;
+  }
+}
+/* 페이지네이션 버튼 스타일 */
+.book-list__pagination li button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background-color: #fff;
+  color: #374151;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+/* 마우스 hover */
+.book-list__pagination
+  li:not(.book-list__pagination-disabled)
+  button:hover {
+  background-color: #f3f4f6;
+}
+
+/* 현재 선택된 페이지 */
+.book-list__pagination
+  .book-list__pagination-active button,
+.book-list__pagination
+  .book-list__pagination-active button:hover {
+  background-color: #245b4a;
+  border-color: #245b4a;
+  color: #fff;
+}
+
+/* 이전/다음 버튼 비활성화 */
+.book-list__pagination
+  .book-list__pagination-disabled button {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* 키보드 포커스 */
+.book-list__pagination li button:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* 모바일 대응 */
+@media (max-width: 480px) {
+  .book-list__pagination li button {
+    min-width: 32px;
+    height: 34px;
+    padding: 0 7px;
+    font-size: 12px;
+  }
+}
